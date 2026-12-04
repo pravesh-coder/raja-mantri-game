@@ -1,0 +1,9 @@
+{
+ "name":"Raja Mantri Chor Sipahi Online",
+ "short_name":"Raja Mantri",
+ "start_url":"/",
+ "display":"standalone",
+ "background_color":"#100e1d",
+ "theme_color":"#17132b",
+ "description":"Play the classic Raja Mantri Chor Sipahi game online."
+}
