@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17132b"><meta name="description" content="Play Raja Mantri Chor Sipahi online with friends.">
+<link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/style.css">
+<title>Raja Mantri Chor Sipahi</title>
+</head>
+<body>
+<header><div class="brand">♛ <span>RAJA MANTRI</span></div><div class="subbrand">CHOR SIPAHI · ONLINE</div></header>
+<main>
+<section id="home" class="panel">
+  <div class="hero-icon">♛</div><h1>Raja Mantri<br><em>Chor Sipahi</em></h1>
+  <p class="muted">The classic Indian guessing game. Play online with friends or join a public table.</p>
+  <label>Your player name<input id="name" maxlength="18" placeholder="Enter your name" autocomplete="nickname"></label>
+  <div class="actions">
+    <button id="createPrivate" class="primary">Create private room</button>
+    <button id="createPublic" class="secondary">Create public room</button>
+  </div>
+  <div class="joinline"><input id="roomCode" placeholder="ROOM CODE" maxlength="6"><button id="join" class="secondary">Join room</button></div>
+  <button id="browse" class="linkbtn">Find a public game</button>
+  <div id="publicRooms"></div>
+  <p class="tiny">Each table has 4 players. Multiple tables can run at the same time.</p>
+</section>
+
+<section id="lobby" class="panel hidden">
+  <div class="topline"><span class="pill">ROOM <b id="codeLabel">------</b></span><button id="copyCode" class="linkbtn">Copy code</button></div>
+  <h2>Waiting room</h2><p class="muted">Share the room code. The game starts when all four players are ready.</p>
+  <div id="players" class="players"></div>
+  <div class="slots" id="slots"></div>
+  <button id="ready" class="primary wide">I'm ready</button>
+  <button id="leaveLobby" class="linkbtn">Leave room</button>
+</section>
+
+<section id="game" class="panel hidden">
+  <div class="topline"><span class="pill">ROUND <b id="roundNo">1</b></span><span class="pill">ROOM <b id="gameCode"></b></span></div>
+  <h2>Your secret role</h2>
+  <div class="rolecard"><div id="roleSymbol">♛</div><h2 id="roleName">RAJA</h2><p id="rolePoints">1000 points</p></div>
+  <p id="roleHint" class="muted"></p>
+  <div id="ministerGuess" class="hidden">
+    <h3>Minister: identify the Chor</h3><p class="muted">Choose one of the other three players.</p><div id="guessChoices" class="choices"></div>
+  </div>
+  <p id="waitingGuess" class="muted hidden">Waiting for the Minister to make a decision…</p>
+  <button id="leaveGame" class="linkbtn">Leave game</button>
+</section>
+
+<section id="results" class="panel hidden">
+  <div class="hero-icon">🏆</div><h2>Round results</h2><p id="resultMessage" class="muted"></p>
+  <div id="roleResults" class="players"></div>
+  <h3>Leaderboard</h3><div id="scoreboard"></div>
+  <button id="nextRound" class="primary wide">Play next round</button>
+  <button id="leaveResults" class="linkbtn">Leave room</button>
+</section>
+<div id="toast" role="status"></div>
+</main>
+<footer>Made for friends · Works on phones, tablets and computers</footer>
+<script src="/app.js"></script>
+</body></html>
